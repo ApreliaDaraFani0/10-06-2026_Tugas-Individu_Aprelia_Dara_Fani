@@ -22,8 +22,8 @@ class SubscriptionController extends Controller
 
         if ($activeSubscription) {
             return redirect ()
-            ->route ('subscriptions.my')
-            ->with('error', 'Anda masih memiliki subscription aktif.');
+                ->route ('subscriptions.my')
+                ->with('error', 'Anda masih memiliki subscription aktif.');
         }
 
         $request->validate([
@@ -44,7 +44,7 @@ class SubscriptionController extends Controller
 
     public function payment (Subscription $subscription)
     {
-        if ($subscription->user_id !== auth()->id() ) {
+        if ($subscription->user_id !== auth()->id()) {
             abort(403, 'Anda tidak boleh mengakses invoice milik user lain.');
         }
 
@@ -58,8 +58,8 @@ class SubscriptionController extends Controller
         
         if ($subscription->status === 'paid') {
             return redirect ()
-            ->route('subscriptions.my')
-            ->with('error', 'invoice ini sudah dibayar.');
+                ->route('subscriptions.my')
+                ->with('error', 'invoice ini sudah dibayar.');
         }
 
         $subscription->update([
@@ -70,8 +70,8 @@ class SubscriptionController extends Controller
         ]);
 
         return redirect()
-        ->route('subscriptions.my')
-        ->with('success', 'Pembayaran berhasil disimulasikan. Membership Anda aktif.');
+            ->route('subscriptions.my')
+            ->with('success', 'Pembayaran berhasil disimulasikan. Membership Anda aktif.');
     }
 
     public function my()
@@ -81,7 +81,7 @@ class SubscriptionController extends Controller
             ->latest()
             ->get();
 
-            return view('subscriptions.my', compact('subscriptions'));
+        return view('subscriptions.my', compact('subscriptions'));
     }
 
     public function status()

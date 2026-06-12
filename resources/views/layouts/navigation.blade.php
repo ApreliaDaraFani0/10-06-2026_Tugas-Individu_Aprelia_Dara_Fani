@@ -21,25 +21,12 @@
                         {{ __('Manajemen Pengguna') }}
                     </x-nav-link>                
                 </div>
-                
+
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('barangs.index')" :active="request()->routeIs('barangs.*')">
                         {{ __('Manajemen Barang') }}
                     </x-nav-link>                
                 </div>
-
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('subscriptions.plans')" :active="request()->routeIs('subscriptions.plans')">
-                        {{ __('Plans') }}
-                    </x-nav-link>
-                </div>
-
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('subscriptions.my')" :active="request()->routeIs('subscriptions.my')">
-                        {{ __('My Subscription') }}
-                    </x-nav-link>
-                </div>
-
             </div>
 
             <!-- Settings Dropdown -->
